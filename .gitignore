@@ -1,0 +1,10 @@
+__pycache__/
+node_modules/
+*.log
+**/tmp
+**/temp
+**/build
+**/dist
+.vscode/
+.env
+.senv

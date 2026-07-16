@@ -1,0 +1,1575 @@
+openapi: 3.1.0
+info:
+  title: 图书管理系统 API
+  description: OpenAPI schema generated from the provided API.md
+  version: 1.0.0
+tags:
+  - name: auth
+  - name: user
+  - name: public
+  - name: admin
+paths:
+  /auth/login:
+    post:
+      summary: 用户登录（返回 access_token cookie）
+      deprecated: false
+      description: ''
+      tags:
+        - auth
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+            example:
+              username: root
+              password: '123456'
+        required: true
+      responses:
+        '200':
+          description: 登录成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /auth/register:
+    post:
+      summary: 用户注册
+      deprecated: false
+      description: ''
+      tags:
+        - auth
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                email:
+                  type: string
+            example:
+              username: user_test2
+              password: sUcqlj1NI7Mk8tf
+              email: k7ngvs8as3@outlook.com
+        required: true
+      responses:
+        '200':
+          description: 注册成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /auth/logout:
+    post:
+      summary: 用户登出（后端清除 cookie）
+      deprecated: false
+      description: ''
+      tags:
+        - auth
+      parameters: []
+      responses:
+        '200':
+          description: 登出成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /auth/me:
+    get:
+      summary: 获取当前用户信息
+      deprecated: false
+      description: ''
+      tags:
+        - auth
+      parameters: []
+      responses:
+        '200':
+          description: 用户信息
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /auth/password:
+    put:
+      summary: 修改密码
+      deprecated: false
+      description: ''
+      tags:
+        - auth
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                old_password:
+                  type: string
+                new_password:
+                  type: string
+            example:
+              old_password: '1234567'
+              new_password: '123456'
+        required: true
+      responses:
+        '200':
+          description: 密码修改成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /user/profile:
+    get:
+      summary: 获取个人详情
+      deprecated: false
+      description: ''
+      tags:
+        - user
+      parameters: []
+      responses:
+        '200':
+          description: 个人详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+    put:
+      summary: 修改个人信息
+      deprecated: false
+      description: ''
+      tags:
+        - user
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                description:
+                  type: string
+            example:
+              email: admin2@lib.com
+              description: 管理员
+        required: true
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /user/borrows:
+    get:
+      summary: 我的借阅列表
+      deprecated: false
+      description: ''
+      tags:
+        - user
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          example: 0
+          schema:
+            type: integer
+            default: 1
+        - name: size
+          in: query
+          description: ''
+          required: false
+          example: 0
+          schema:
+            type: integer
+            default: 10
+        - name: status
+          in: query
+          description: ''
+          required: false
+          example: 1
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 借阅列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+    post:
+      summary: 发起借阅
+      deprecated: false
+      description: ''
+      tags:
+        - user
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                book_id:
+                  type: integer
+            example:
+              book_id: 3
+        required: true
+      responses:
+        '201':
+          description: 借阅成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /user/borrows/{record_id}/return:
+    post:
+      summary: 申请归还
+      deprecated: false
+      description: ''
+      tags:
+        - user
+      parameters:
+        - name: record_id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 归还申请已提交
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /user/collects:
+    get:
+      summary: 我的收藏列表
+      deprecated: false
+      description: ''
+      tags:
+        - user
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: size
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: keyword
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 收藏列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+    post:
+      summary: 添加收藏
+      deprecated: false
+      description: ''
+      tags:
+        - user
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                book_id:
+                  type: integer
+            example:
+              book_id: 5
+        required: true
+      responses:
+        '201':
+          description: 收藏成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /user/collects/{collect_id}:
+    delete:
+      summary: 取消收藏
+      deprecated: false
+      description: ''
+      tags:
+        - user
+      parameters:
+        - name: collect_id
+          in: path
+          description: ''
+          required: true
+          example: '13'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 取消收藏成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /api/books:
+    get:
+      summary: 图书列表（公开）
+      deprecated: false
+      description: ''
+      tags:
+        - public
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+            default: 1
+        - name: size
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+            default: 10
+        - name: keyword
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+        - name: category_id
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 图书列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /api/books/{id}:
+    get:
+      summary: 图书详情（公开）
+      deprecated: false
+      description: ''
+      tags:
+        - public
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          example: 1
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 图书详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /api/notices/latest:
+    get:
+      summary: 最新公告
+      deprecated: false
+      description: ''
+      tags:
+        - public
+      parameters: []
+      responses:
+        '200':
+          description: 最新公告列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/notices:
+    get:
+      summary: 公告列表
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: size
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: keyword
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+    post:
+      summary: 新增公告
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+            example:
+              title: 逐步差点儿嗯熟人同样地
+              content: incididunt nisi dolore consectetur
+        required: true
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /publishers:
+    get:
+      summary: 出版社列表
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: size
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: keyword
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /authors:
+    get:
+      summary: 作者列表
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: size
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: keyword
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /categories:
+    get:
+      summary: 分类列表
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: size
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: keyword
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/users:
+    get:
+      summary: 用户列表（管理员）
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: size
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: keyword
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 用户列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+    post:
+      summary: 新增用户
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                email:
+                  type: string
+                role_id:
+                  type: integer
+            example:
+              username: root
+              password: '123456'
+              email: root@lib.com
+              role_id: 1
+        required: true
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/users/{user_id}:
+    put:
+      summary: 编辑用户
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: user_id
+          in: path
+          description: ''
+          required: true
+          example: '19'
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                description:
+                  type: string
+                role_id:
+                  type: integer
+            example:
+              email: root@lib.com
+              description: root管理员
+              role_id: 1
+        required: true
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+    delete:
+      summary: 删除用户
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: user_id
+          in: path
+          description: ''
+          required: true
+          example: '17'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/users/{user_id}/disable:
+    post:
+      summary: 禁用用户
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: user_id
+          in: path
+          description: ''
+          required: true
+          example: '16'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 操作成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/users/{user_id}/enable:
+    post:
+      summary: 启用用户
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: user_id
+          in: path
+          description: ''
+          required: true
+          example: '16'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 操作成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/books:
+    get:
+      summary: 管理员图书列表
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: size
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: keyword
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: ''
+          required: false
+          example: 1
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 图书列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+    post:
+      summary: 新增图书
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                isbn:
+                  type: string
+                cover_url:
+                  type: string
+                description:
+                  type: string
+                publisher_id:
+                  type: integer
+                category_id:
+                  type: integer
+                author_ids:
+                  type: array
+                  items:
+                    type: integer
+                price:
+                  type: number
+                score:
+                  type: number
+            example:
+              title: 然而慢带宽唉俄罗斯传统头巾除了
+              isbn: 978-0-580-11300-0
+              cover_url: https://bouncy-nectarine.org/
+              description: 中较市。什不矿想同有。
+              publisher_id: 3
+              category_id: 64
+              author_ids:
+                - 5
+                - 2
+              price: 799.09
+              score: 51
+        required: true
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/books/{book_id}:
+    put:
+      summary: 编辑图书
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: book_id
+          in: path
+          description: ''
+          required: true
+          example: '1'
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                price:
+                  type: number
+                author_ids:
+                  type: array
+                  items:
+                    type: integer
+            example:
+              title: Linux 内核
+              price: 80.52
+              author_ids:
+                - 2
+                - 3
+        required: true
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+    delete:
+      summary: 删除图书
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: book_id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/publishers:
+    post:
+      summary: 新增出版社
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+        required: true
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/authors:
+    post:
+      summary: 新增作者
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+            example:
+              name: 鲜秀兰
+              description: 张者那就但县名权。素高向的她合便门市。表量团。图属大感门声命。
+        required: true
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/categories:
+    post:
+      summary: 新增分类
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                description:
+                  type: string
+            example:
+              name: 同杰
+              description: 计复委打再能规。住者并便验设去则心天。
+        required: true
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/borrows:
+    get:
+      summary: 借阅管理列表
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: size
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: status
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: username
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 借阅列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/borrows/{record_id}/return:
+    post:
+      summary: 确认归还
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: record_id
+          in: path
+          description: ''
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 归还成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/borrows/{id}/loss:
+    post:
+      summary: 标记挂失
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: id
+          in: path
+          description: ''
+          required: true
+          example: 10
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 已标记挂失
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/notices/{notice_id}:
+    put:
+      summary: 编辑公告
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: notice_id
+          in: path
+          description: ''
+          required: true
+          example: '6'
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                content:
+                  type: string
+            example:
+              title: 清楚索性航空公司啊呀敲爬喔耶啃
+              content: ea eu dolor
+        required: true
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+    delete:
+      summary: 删除公告
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: notice_id
+          in: path
+          description: ''
+          required: true
+          example: '6'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/dashboard:
+    get:
+      summary: 仪表盘统计
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters: []
+      responses:
+        '200':
+          description: 仪表盘数据
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/audit-logs:
+    get:
+      summary: 审计日志
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters:
+        - name: page
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: size
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: integer
+        - name: username
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 审计日志
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+  /admin/system/monitor:
+    get:
+      summary: 系统监控
+      deprecated: false
+      description: ''
+      tags:
+        - admin
+      parameters: []
+      responses:
+        '200':
+          description: 系统监控数据
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StandardResponse'
+          headers: {}
+      security:
+        - cookieAuth: []
+webhooks: {}
+components:
+  schemas:
+    StandardResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          examples:
+            - 200
+        msg:
+          type: string
+          examples:
+            - 操作成功
+        data:
+          description: 响应数据，按接口定义不同结构
+    Paginated:
+      type: object
+      properties:
+        total:
+          type: integer
+        items:
+          type: array
+          items:
+            type: object
+            properties: {}
+    Role:
+      type: object
+      properties:
+        id:
+          type: integer
+        role_name:
+          type: string
+        role_desc:
+          type: string
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        is_admin:
+          type: boolean
+        email:
+          type: string
+        description:
+          type: string
+        status:
+          type: integer
+        register_time:
+          type: string
+          format: date-time
+        last_login_time:
+          type: string
+          format: date-time
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Role'
+    Author: &ref_0
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+    Publisher:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+    Category: *ref_0
+    Book:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        isbn:
+          type: string
+        cover_url:
+          type: string
+        description:
+          type: string
+        authors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Author'
+        publisher:
+          $ref: '#/components/schemas/Publisher'
+        category:
+          $ref: '#/components/schemas/Category'
+        price:
+          type: number
+          format: float
+        score:
+          type: number
+          format: float
+        status:
+          type: integer
+        create_time:
+          type: string
+          format: date-time
+    BorrowRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        user:
+          $ref: '#/components/schemas/User'
+        book:
+          $ref: '#/components/schemas/Book'
+        borrow_time:
+          type: string
+          format: date-time
+        due_time:
+          type: string
+          format: date-time
+        return_time:
+          type:
+            - string
+            - 'null'
+          format: date-time
+        status:
+          type: integer
+          description: 0-未到期,1-逾期,2-已归还
+    CollectRecord:
+      type: object
+      properties:
+        id:
+          type: integer
+        book:
+          $ref: '#/components/schemas/Book'
+        collect_time:
+          type: string
+          format: date-time
+    Notice:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        publish_time:
+          type: string
+          format: date-time
+    Dashboard:
+      type: object
+      properties:
+        publisher_stats:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              count:
+                type: integer
+        book_status_pie:
+          type: array
+          items:
+            type: object
+            properties:
+              value:
+                type: integer
+              name:
+                type: string
+        category_stats:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              count:
+                type: integer
+        borrow_top10:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              count:
+                type: integer
+        score_top10:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              score:
+                type: number
+    SystemMonitor:
+      type: object
+      properties:
+        cpu:
+          type: object
+          properties:
+            percent:
+              type: number
+            count:
+              type: integer
+        memory:
+          type: object
+          properties:
+            total:
+              type: integer
+            used:
+              type: integer
+            percent:
+              type: number
+        disk:
+          type: array
+          items:
+            type: object
+            properties:
+              device:
+                type: string
+              total:
+                type: integer
+              used:
+                type: integer
+              percent:
+                type: number
+    AuditLog:
+      type: object
+      properties:
+        id:
+          type: integer
+        user:
+          $ref: '#/components/schemas/User'
+        action:
+          type: string
+        description:
+          type: string
+        ip_address:
+          type: string
+        create_time:
+          type: string
+          format: date-time
+  responses: {}
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: access_token
+servers: []
+security:
+  - cookieAuth: []
